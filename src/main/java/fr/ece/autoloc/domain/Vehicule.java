@@ -1,4 +1,4 @@
-package fr.ece.autoloc.Domain;
+package fr.ece.autoloc.domain;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
