@@ -9,6 +9,8 @@ import lombok.AllArgsConstructor;
 
 import java.time.LocalDate;
 import java.math.BigDecimal;
+import java.util.List;
+import java.util.ArrayList;
 
 @Entity
 @Table(name = "contrat")
@@ -30,4 +32,15 @@ public class Contrat {
 
     @Column(nullable = false)
     private Boolean valide;
+
+    @OneToMany(
+            mappedBy = "contrat",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true,
+            fetch = FetchType.LAZY
+    )
+    private List<Paiement> paiements = new ArrayList<>();
+    @OneToOne(fetch = FetchType.LAZY)
+    private Reservation reservation;
+
 }
